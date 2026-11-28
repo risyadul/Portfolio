@@ -1,163 +1,221 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
-import { profile } from '@/data/profile'
-import ThemeToggle from '@/components/ui/ThemeToggle.vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { profile } from './data/profile'
+import { cases } from './data/cases'
+import GeopalmMap from './components/GeopalmMap.vue'
+import ParcelPlayground from './components/ParcelPlayground.vue'
+import InspirePlayground from './components/InspirePlayground.vue'
+import WorkExperience from './components/WorkExperience.vue'
 
-interface NavLink {
-  label: string
-  to: string
-  idx: string
-  path: string
-}
+const showBounds = ref(false)
+const source = cases.find((project) => project.id === 'lionscope')?.link?.href
+const highlights = cases.filter(
+  (project) => project.id === 'lion-parcel' || project.id === 'inspire',
+)
 
-const links: NavLink[] = [
-  { label: 'Home', to: '/', idx: '01', path: '~/' },
-  { label: 'Projects', to: '/projects', idx: '02', path: '~/projects' },
-  { label: 'Experience', to: '/experience', idx: '03', path: '~/experience' },
-  { label: 'Contact', to: '/contact', idx: '04', path: '~/contact' },
-]
+let revealObserver: IntersectionObserver | undefined
 
-const isMenuOpen = ref(false)
+onMounted(async () => {
+  await nextTick()
+  const id = location.hash.slice(1)
+  if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+
+  if (!('IntersectionObserver' in window)) return
+  revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('revealed')
+        observer.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -20px 0px', threshold: 0.01 },
+  )
+  document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver?.observe(el))
+})
+onBeforeUnmount(() => revealObserver?.disconnect())
 </script>
 
 <template>
-  <div class="lg:grid lg:grid-cols-[17rem_1fr]">
-    <!-- Mobile top bar -->
-    <header class="flex items-center justify-between border-b border-line bg-bg-2 px-5 py-4 lg:hidden">
-      <RouterLink to="/" class="font-display text-lg font-bold tracking-tight">
-        {{ profile.name }}
-      </RouterLink>
-      <div class="flex items-center gap-3">
-        <ThemeToggle />
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="identity" href="#main">{{ profile.name }}<span>.</span></a>
+    <nav aria-label="Page sections">
+      <a href="#work">Featured work</a>
+      <a href="#geopalm">Map demo</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Get in touch</a>
+    </nav>
+  </header>
+  <main class="wrap play-main" id="main">
+    <section class="play-hero bounds" id="lionscope" :class="{ visible: showBounds }">
+      <div class="hero-copy">
+        <p class="eyebrow">Mobile engineering · Jakarta</p>
+        <h1>Go ahead.<br /><em>Press stuff.</em></h1>
+        <p class="lede">
+          I’m {{ profile.name }}. I build mobile apps and open-source tools for understanding what
+          happens behind the screen.
+        </p>
         <button
+          class="switch"
           type="button"
-          class="text-muted transition-colors hover:text-text"
-          :aria-expanded="isMenuOpen"
-          aria-label="Toggle navigation"
-          @click="isMenuOpen = !isMenuOpen"
+          :aria-pressed="showBounds"
+          @click="showBounds = !showBounds"
         >
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path
-              v-if="!isMenuOpen"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M4 7h16M4 12h16M4 17h16"
-            />
-            <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <span class="switch-track" aria-hidden="true"></span>Show layout bounds
         </button>
+        <p class="note hero-note">Toggle to inspect the sample screen.</p>
       </div>
-    </header>
-
-    <transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="-translate-y-2 opacity-0"
-      leave-active-class="transition duration-150 ease-in"
-      leave-to-class="-translate-y-2 opacity-0"
-    >
-      <nav v-show="isMenuOpen" class="flex flex-col gap-1 border-b border-line bg-bg-2 px-4 py-4 lg:hidden">
-        <RouterLink
-          v-for="l in links"
-          :key="l.to"
-          :to="l.to"
-          class="flex items-center gap-2.5 rounded-[10px] border border-transparent px-3 py-2.5 font-mono text-[13px] text-muted transition-all hover:bg-surface hover:text-text"
-          :class="{ 'border-line-2 bg-surface text-text': $route.path === l.to }"
-          @click="isMenuOpen = false"
-        >
-          <span class="text-[11px]" :class="$route.path === l.to ? 'text-accent-ink' : 'text-faint'">
-            {{ l.idx }}
-          </span>
-          {{ l.path }}
-        </RouterLink>
-      </nav>
-    </transition>
-
-    <!-- Desktop sidebar -->
-    <aside
-      class="sticky top-0 hidden h-screen flex-col gap-8 border-r border-line bg-bg-2 px-6 py-8 lg:flex"
-    >
-      <div class="flex flex-col gap-2.5">
-        <RouterLink to="/" class="font-display text-xl font-bold leading-tight tracking-tight">
-          {{ profile.name }}
-        </RouterLink>
-        <span v-if="profile.available" class="flex items-center gap-2 font-mono text-[11px] text-muted">
-          <span class="h-[7px] w-[7px] rounded-full bg-accent animate-pulse-ring"></span>
-          available for work
-        </span>
-      </div>
-
-      <nav class="flex flex-col gap-0.5">
-        <RouterLink
-          v-for="l in links"
-          :key="l.to"
-          :to="l.to"
-          class="flex items-center gap-2.5 rounded-[10px] border border-transparent px-3 py-2.5 font-mono text-[13px] text-muted transition-all duration-200 hover:bg-surface hover:text-text"
-          :class="{ 'border-line-2 bg-surface text-text': $route.path === l.to }"
-        >
-          <span class="text-[11px]" :class="$route.path === l.to ? 'text-accent-ink' : 'text-faint'">
-            {{ l.idx }}
-          </span>
-          {{ l.path }}
-        </RouterLink>
-      </nav>
-
-      <div class="mt-auto flex flex-col gap-4">
-        <div class="flex gap-2">
-          <a
-            :href="profile.github"
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-line text-muted transition-all hover:border-accent hover:text-text"
-          >
-            <svg class="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
-          </a>
-          <a
-            :href="profile.linkedin"
-            target="_blank"
-            rel="noopener"
-            aria-label="LinkedIn"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-line text-muted transition-all hover:border-accent hover:text-text"
-          >
-            <svg class="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V8h3v1.77c1.4-2.59 7-2.78 7 2.48V19z"/></svg>
-          </a>
-          <a
-            :href="`mailto:${profile.email}`"
-            aria-label="Email"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-line text-muted transition-all hover:border-accent hover:text-text"
-          >
-            <svg class="h-[17px] w-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          </a>
+      <figure class="hero-demo">
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <path
+              d="M50 5v90M5 50h90M18 18l64 64m-64 0 64-64"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="9"
+              stroke-linecap="round"
+            /></svg
+          ><span>Hands on</span>
         </div>
-        <ThemeToggle class="self-start" />
+        <div class="phone" role="img" aria-label="Illustrative survey app screen">
+          <div class="phone-top">9:41 <b>●●●</b></div>
+          <div class="phone-inner">
+            <span class="unit node" data-node="header"
+              >FIELD NOTES<br /><strong>Survey overview</strong></span
+            >
+            <div class="map unit node" data-node="map">
+              <svg viewBox="0 0 240 132" aria-hidden="true">
+                <defs>
+                  <pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M0 20V0h20" fill="none" stroke="currentColor" opacity=".2" />
+                  </pattern>
+                </defs>
+                <rect width="240" height="132" fill="url(#p)" />
+                <g fill="none" stroke="currentColor">
+                  <path
+                    d="M-10 82Q50 10 90 47T170 51T250 34M-10 98Q50 28 90 62T170 69T250 51M-10 113Q52 46 90 79T170 87T250 68M-10 130Q52 64 90 96T170 105T250 86"
+                    opacity=".48"
+                  />
+                  <path
+                    d="M36 91 73 51 126 70 179 40 208 70"
+                    stroke-width="3"
+                    stroke-dasharray="5 4"
+                  />
+                </g>
+                <circle cx="126" cy="70" r="8" fill="currentColor" />
+                <circle cx="126" cy="70" r="3" fill="#fff" />
+              </svg>
+            </div>
+            <div class="unit node phone-list" data-node="list">
+              <b>Block A-14</b><span>Observation saved locally</span>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div>
+        <figcaption class="note">Lionscope · Illustrative demo</figcaption>
+      </figure>
+    </section>
+    <section class="featured" id="work" aria-labelledby="featured-title">
+      <div class="section-title" data-reveal>
+        <p class="eyebrow">Selected mobile projects</p>
+        <h2 id="featured-title">Built for everyday work.</h2>
       </div>
-    </aside>
-
-    <!-- Main content -->
-    <main class="mx-auto w-full max-w-[1100px] px-5 py-12 lg:px-14 lg:py-16">
-      <RouterView v-slot="{ Component }">
-        <transition name="page" mode="out-in" appear>
-          <component :is="Component" />
-        </transition>
-      </RouterView>
-    </main>
-  </div>
+      <div class="highlight-grid">
+        <article
+          v-for="project in highlights"
+          :key="project.id"
+          :id="project.id"
+          class="highlight"
+          data-reveal
+          :class="project.id"
+        >
+          <div class="highlight-art" aria-hidden="true">
+            <template v-if="project.id === 'lion-parcel'">
+              <span class="art-kicker">DELIVERY / ANDROID</span>
+              <svg viewBox="0 0 240 90" fill="none">
+                <path
+                  d="M20 70q30 0 48-42t60 12 50 15 42-37"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-dasharray="5 6"
+                />
+                <circle cx="20" cy="70" r="8" fill="currentColor" />
+                <path
+                  d="m207 13 13-7 13 7v15l-13 7-13-7zm0 0 13 7 13-7m-13 7v15"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                />
+              </svg>
+            </template>
+            <template v-else>
+              <span class="art-kicker">EMPLOYEE SELF-SERVICE</span>
+              <svg viewBox="0 0 240 90" fill="none">
+                <rect
+                  x="58"
+                  y="8"
+                  width="124"
+                  height="74"
+                  rx="12"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                />
+                <circle cx="83" cy="35" r="10" stroke="currentColor" stroke-width="2.8" />
+                <path
+                  d="M105 29h45m-45 13h54M74 61h90"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="m164 64 7 7 15-16"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </template>
+          </div>
+          <div class="highlight-body">
+            <p class="eyebrow">{{ project.type }}</p>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.summary }}</p>
+            <ul>
+              <li v-for="contribution in project.contributions" :key="contribution">
+                {{ contribution }}
+              </li>
+            </ul>
+            <a v-if="project.link" class="textlink" :href="project.link.href">{{
+              project.link.label
+            }}</a>
+            <ParcelPlayground v-if="project.id === 'lion-parcel'" />
+            <InspirePlayground v-else />
+          </div>
+        </article>
+      </div>
+    </section>
+    <GeopalmMap />
+    <section class="scope-note" data-reveal id="approach" aria-labelledby="scope-title">
+      <div>
+        <p class="eyebrow">Lionscope · Open source</p>
+        <h2 id="scope-title">See what’s there.</h2>
+      </div>
+      <div>
+        <p>
+          Lionscope is an Android profiler and Layout Inspector in the browser. It uses ADB to
+          inspect an app and can collect further detail with an optional debug SDK.
+        </p>
+        <a v-if="source" class="textlink" :href="source">Explore Lionscope on GitHub</a>
+      </div>
+    </section>
+    <WorkExperience />
+  </main>
+  <footer class="wrap foot" id="contact">
+    <span>{{ profile.name }} · Mobile &amp; developer tools</span>
+    <div>
+      <a :href="profile.github">GitHub</a><a :href="profile.linkedin">LinkedIn</a
+      ><a :href="'mailto:' + profile.email">Email</a>
+    </div>
+  </footer>
 </template>
-
-<style scoped>
-.page-enter-active,
-.page-leave-active {
-  transition:
-    opacity 0.35s var(--ease),
-    transform 0.35s var(--ease);
-}
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(12px);
-}
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-</style>

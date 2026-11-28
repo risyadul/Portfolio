@@ -1,0 +1,120 @@
+/* Project-local themes. These never change the portfolio's root palette. */
+
+/* Lionscope: graphite instrument panel, identity red, amber inspection selection. */
+#lionscope {
+  --scope-plane: #13161b;
+  --scope-raised: #232831;
+  --scope-ink: #e9ebee;
+  --scope-brand: #d7262f;
+  --scope-inspection: #ffb020;
+}
+#lionscope .hero-demo {
+  background:
+    radial-gradient(circle, #68717d65 1px, transparent 1.5px) 0 0/17px 17px,
+    var(--scope-plane);
+}
+#lionscope .hero-demo figcaption {
+  background: var(--scope-raised);
+  color: var(--scope-ink);
+}
+#lionscope .sticker {
+  background: var(--scope-brand);
+  color: #fff;
+  border-color: #fff9;
+  box-shadow: 3px 4px 0 #090b0d;
+}
+#lionscope .phone {
+  border-color: #505864;
+}
+#lionscope .node::after {
+  border-color: var(--scope-inspection);
+  background: #ffb02033;
+  box-shadow: inset 0 0 0 1px #111418aa;
+}
+#lionscope .switch[aria-pressed='true'] .switch-track {
+  background: var(--scope-brand);
+}
+#lionscope .switch[aria-pressed='true'] .switch-track::after {
+  background: #fff;
+}
+#lionscope .switch:focus-visible {
+  outline-color: var(--scope-brand);
+}
+
+/* Lion Parcel Consumer tracking: red + white, with saturated red for progress. */
+.highlight.lion-parcel {
+  --parcel-red: #bc2032;
+  background: #fffaf9;
+}
+.lion-parcel .highlight-art {
+  background: var(--parcel-red);
+  color: #fff;
+}
+.lion-parcel .mini-lab {
+  --lab-line: #d5a0a6;
+  --lab-accent: var(--parcel-red);
+  --lab-bg: #fff0f1;
+}
+.lion-parcel .parcel-track::before {
+  background: #c98a95;
+}
+.lion-parcel .parcel-track button[aria-pressed='true'] {
+  background: linear-gradient(transparent 0 1.3rem, #f8d4d9 1.3rem);
+}
+.lion-parcel :focus-visible {
+  outline-color: var(--parcel-red);
+}
+
+/* Inspire: a PalmCo-inspired green and orange treatment for the demo form. */
+.highlight.inspire {
+  --inspire-green: #176647;
+  --inspire-orange: #ad4b16;
+  background: #fcfefa;
+}
+.inspire .highlight-art {
+  background: #daf0e3;
+  color: var(--inspire-green);
+}
+.inspire .highlight-art svg path:last-child {
+  stroke: var(--inspire-orange);
+}
+.inspire .mini-lab {
+  --lab-line: #6c8f7c;
+  --lab-accent: var(--inspire-green);
+  --lab-bg: #eaf5eb;
+}
+.inspire .mock-form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23176647' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.inspire :focus-visible {
+  outline-color: var(--inspire-green);
+}
+
+/* GeoPalm: forest-green console and field-map tones; retain labeled category colors. */
+#geopalm {
+  --geo-forest: #23543e;
+  --geo-moss: #d9e8cc;
+  background: var(--geo-moss);
+  color: #193b2d;
+}
+#geopalm .field-console {
+  background: #f7fbf2;
+}
+#geopalm .map-filters button[aria-pressed='true'] {
+  background: var(--geo-forest);
+  border-color: var(--geo-forest);
+}
+#geopalm .map-caption {
+  color: #415946;
+}
+#geopalm .map-point[aria-pressed='true']::after {
+  border-color: #142f24;
+}
+#geopalm .map-point[aria-pressed='true'] span {
+  box-shadow:
+    0 0 0 2px #173c2b,
+    0 0 0 7px #ffffff9c;
+}
+#geopalm :focus-visible {
+  outline-color: var(--geo-forest);
+}

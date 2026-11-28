@@ -1,137 +1,134 @@
-export interface Experience {
-  id: number
-  role: string
-  company: string
-  period: string
-  location: string
-  description: string
-  achievements: string[]
-  technologies: string[]
-  /** Marks the current role — gets a live status node in the timeline. */
-  current?: boolean
-}
-
-export const experiences: Experience[] = [
+export const experiences = [
   {
-    id: 1,
-    role: 'Software Engineer (Android & Fullstack)',
+    id: 'lion-parcel-role',
     company: 'Lion Parcel',
-    period: 'Sep 2021 - Present',
-    location: 'Jakarta Barat',
-    current: true,
-    description:
-      'Design and build native Android applications using Kotlin, and recently expanded into Fullstack Development with Go and Vue.js',
-    achievements: [
-      'Work closely with products and design team, QA team, and other engineers to deliver the products',
-      'Working on main features i.e Payment (Integrated using Midtrans SDK and BE), Referral, Membership, Claim, Balance, Voucher (Integrated using Ultra Voucher), etc.',
-      'Create custom reusable component according the Design Language System (DLS)',
-      'Write Unit Tests using JUnit',
-      'Write Technical Documentation',
-      'Successfully Build a Trucking App From Scratch',
-      'Increase crash-free on crashlytics to >= 99%',
-      'Perform Code Review',
-      'Enhanced and optimized booking shipment system interface',
-      'Implemented responsive design for mobile view across all pages',
-      'Revamped booking client interface for better user experience',
-      'Developed new features including "Kirim & Menangkan" menu',
-      'Enhanced multiple operational pages (Custom Status, List Station Transit In, List RTC)',
-      'Improved booking cargo management interface',
-      'Optimized page performance and user interactions',
-      'Developed and enhanced RESTful APIs using Go',
-      'Created API for POS integration with retry mechanism',
-      'Implemented pre-generated JNE AWB system',
-      'Developed complex filtering system for STT status management',
-      'Created APIs for data export and download functionality',
-      'Enhanced tracking system (V1 & V2) with external integration',
-      'Optimized database queries and API performance',
+    role: 'Software Engineer (Android & Fullstack)',
+    period: 'Sep 2021 – Present',
+    location: 'West Jakarta',
+    groups: [
+      {
+        title: 'Android applications',
+        details: [
+          'Integrated Midtrans payments and Ultra Voucher; worked on referral, membership, claims, balance, and the Kirim & Menangkan feature.',
+          'Built the Trucking Android app from scratch and created reusable components for the design system.',
+          'Worked with product, design, QA, and engineering; wrote JUnit tests and technical documentation, reviewed code, and improved app stability.',
+        ],
+      },
+      {
+        title: 'Web and backend',
+        details: [
+          'Improved the Vue shipment booking, client booking, cargo management, and operations interfaces, including responsive layouts and performance.',
+          'Built and maintained Go APIs for POS integration with retries, pre-generated JNE airway bills, shipment-status filtering, and exports.',
+          'Improved tracking integrations and optimized MySQL queries and API performance.',
+        ],
+      },
     ],
-    technologies: [
-      'MVVM',
+    stack: [
+      'Kotlin',
+      'Android Jetpack',
       'RxJava',
       'Dagger',
       'Firebase',
-      'Push Notification',
-      'Android Jetpack',
-      'Google Maps API',
-      'Geocoder',
-      'Kotlin',
+      'Google Maps',
       'Go',
       'MySQL',
-      'JavaScript',
       'TypeScript',
       'Vue.js',
       'Tailwind CSS',
-      'RESTful API',
     ],
   },
   {
-    id: 2,
-    role: 'Mobile Developer (Freelance)',
-    company: 'PT. Perkebunan Nusantara IV (Persero)',
-    period: 'Des 2024 - Jun 2025',
-    location: 'Jakarta Selatan (Remote)',
-    description:
-      'Developed multiplatform mobile applications for agricultural management using Kotlin Multiplatform and Compose Multiplatform',
-    achievements: [
-      'Designed and implemented Clean Architecture MVVM for multiplatform mobile applications',
-      'Developed critical business features for agricultural management including:',
-      '• Attendance Management (Absensi) with QR code scanning',
-      '• Harvest Data Collection (PB.24) with offline capability',
-      '• Area Measurement (Luasan) with location integration',
-      'Created employee-centric features including:',
-      '• Attendance management systems',
-      '• Payslip access and financial information',
-      '• Calendar integration',
-      '• Performance monitoring systems',
-      '• User profile management',
-      'Implemented secure authentication with OTP and PIN features',
-      'Built internal communication tools including forums and social features (Guyub, Sapa)',
-      'Designed and implemented local database architecture using SQLDelight',
-      'Created comprehensive data synchronization systems between local database and backend APIs',
-      'Integrated Firebase services including Notifications and Crashlytics',
-      'Implemented Deeplink functionality for both Android and iOS platforms',
-      'Built reusable UI components to ensure consistency across applications',
-      'Integrated device features including location services, QR code scanning, and Bluetooth printing',
-      'Conducted testing and debugging across both Android and iOS platforms',
+    id: 'palmco-geopalm-role',
+    company: 'PT Perkebunan Nusantara IV (Persero)',
+    role: 'Mobile Developer (Freelance) · GeoPalm Mobile',
+    period: 'May 2026 – Aug 2026',
+    groups: [
+      {
+        title: 'GeoPalm Mobile',
+        details: [
+          'Delivered ISPN/GeoPalm, a plantation field-survey app for Android and iOS built with Compose Multiplatform.',
+          'Built map-based survey workflows with GPS, photo capture, plantation boundaries, and road-report verification.',
+          'Kept surveys usable offline with SQLDelight, queued submissions, and downloadable assets.',
+        ],
+      },
+      {
+        title: 'Backend and spatial data',
+        details: [
+          'Built Kotlin/Ktor APIs for authentication, surveys, and spatial data using PostgreSQL and PostGIS.',
+          'Scoped access to survey data and workflows by role and territory.',
+          'Shared Kotlin data contracts between the mobile app and the JVM backend.',
+        ],
+      },
     ],
-    technologies: [
-      'Kotlin',
+    stack: [
+      'Kotlin Multiplatform',
       'Compose Multiplatform',
-      'Kotlin Coroutines',
-      'Firebase',
-      'Koin',
-      'MVVM',
       'Ktor',
       'SQLDelight',
-      'Android Development',
-      'Mobile App Development',
-      'Google Maps API',
+      'PostgreSQL',
+      'PostGIS',
+      'Coroutines',
+      'Koin',
     ],
   },
   {
-    id: 3,
-    role: 'Software Engineer (Android)',
-    company: 'PT Enigma Cipta Humanika',
-    period: 'Mar 2020 - Sep 2021',
-    location: 'Jakarta Selatan',
-    description: 'Placement at Lion Parcel as Android Engineer (Vendor)',
-    achievements: [
-      'Design and build native Android applications using Kotlin',
-      'Work closely with products and design team, QA team, and other engineers to deliver the products',
-      'Working on main features i.e Pickup & Dropoff (Integrate Using Google Maps Api and Geocoder), Check Tariff, HomePage, Claim, Balance, etc.',
-      'Increase crash-free on crashlytics to >= 97%',
-      'Perform Code Review',
+    id: 'palmco-role',
+    company: 'PT Perkebunan Nusantara IV (Persero)',
+    role: 'Mobile Developer (Freelance)',
+    period: 'Dec 2024 – Jan 2026',
+    location: 'South Jakarta · Remote',
+    groups: [
+      {
+        title: 'Agriculture and employee apps',
+        details: [
+          'Built agricultural workflows for QR attendance, offline harvest data collection (PB.24), and location-assisted area measurement.',
+          'Developed employee features for attendance, payslips, calendars, performance monitoring, and profiles, plus Guyub and Sapa communication tools.',
+        ],
+      },
+      {
+        title: 'Cross-platform foundations',
+        details: [
+          'Shared a Compose UI across Android and iOS, structured the apps with MVVM, and implemented SQLDelight storage and API sync.',
+          'Integrated OTP and PIN authentication, Firebase notifications and crash reporting, deep links, location, QR scanning, and Bluetooth printing.',
+          'Tested and debugged on both Android and iOS.',
+        ],
+      },
     ],
-    technologies: [
+    stack: [
+      'Kotlin Multiplatform',
+      'Compose Multiplatform',
+      'Coroutines',
+      'Koin',
+      'Ktor',
+      'SQLDelight',
+      'Firebase',
+      'Google Maps',
+    ],
+  },
+  {
+    id: 'enigma-role',
+    company: 'PT Enigma Cipta Humanika',
+    role: 'Software Engineer (Android)',
+    period: 'Mar 2020 – Sep 2021',
+    location: 'South Jakarta',
+    groups: [
+      {
+        title: 'Android engineering at Lion Parcel via Enigma',
+        details: [
+          'Built native Kotlin features for pickup and drop-off using Google Maps and geocoding, plus tariff checks, home, claims, and balance.',
+          'Worked with product, design, QA, and engineering, reviewed code, and improved app stability.',
+        ],
+      },
+    ],
+    stack: [
+      'Kotlin',
+      'Android Jetpack',
       'MVVM',
       'RxJava',
       'Dagger',
       'Firebase',
-      'Push Notification',
-      'Android Jetpack',
-      'Google Maps API',
+      'Google Maps',
       'Geocoder',
-      'Kotlin',
     ],
   },
 ]

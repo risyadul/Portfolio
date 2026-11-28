@@ -1,64 +1,39 @@
-# vue-project
+# Risyadulalim · Portfolio
 
-This template should help get you started developing with Vue 3 in Vite.
+A mobile-first engineering portfolio built with Vue 3, TypeScript, and Vite. The source for personal details, projects and experience lives in `src/data/`. The single-page Interactive Playground uses regular CSS, a shared purple-lime palette, and project-specific demo colors.
 
-## Recommended IDE Setup
+## Run locally
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Use Node.js 22 or newer.
 
 ```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+npm ci
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Open the URL Vite prints (usually `http://localhost:5173/Portfolio/`).
+
+## Verify
 
 ```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
-```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
+npm run type-check
 npm run lint
+npm run test:unit -- --run
+npx playwright install chromium
+npm run test:e2e
 ```
+
+The browser suite tests the production build in desktop and mobile Chromium profiles. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing compatible Chromium installation.
+
+## Build and publish
+
+```sh
+npm run build
+npm run preview
+```
+
+This repository builds under `/Portfolio/` for GitHub Pages. Building or pushing a source branch does not deploy the site.
+
+The build generates `dist/`, including direct HTML entry points for `projects/`, `experience/`, `contact/`, and a `404.html` for static hosts. `dist/` is not source-controlled. Review the candidate before running `npm run deploy`, which publishes the already-built directory to `gh-pages`.
+
+The portfolio is a single scrollable page with in-page anchors, interactive project demos, a work experience timeline, and a direct email link. Older paths resolve to the matching anchor. Case studies and public project links are in `src/data/cases.ts`. Artwork illustrates the engineering topic rather than presenting a product screenshot. The site respects the visitor’s reduced-motion preference.

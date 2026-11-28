@@ -1,13 +1,11 @@
 import './assets/main.css'
-
+import './assets/project-palettes.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from './router'
-import { vReveal } from './directives/reveal'
+import { legacySection } from './lib/legacy'
 
-const app = createApp(App)
+const base = import.meta.env.BASE_URL
+const section = legacySection(window.location.pathname.slice(base.length), window.location.hash)
+if (section) history.replaceState(history.state, '', base + location.search + '#' + section)
 
-app.use(router)
-app.directive('reveal', vReveal)
-
-app.mount('#app')
+createApp(App).mount('#app')
